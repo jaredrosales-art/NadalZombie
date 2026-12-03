@@ -1,5 +1,5 @@
 /* ==========================================================================
-   STYLE.CSS — El Pol Nord de Pare Noel (Neu neta i ajustada)
+   STYLE.CSS — El Pol Nord de Pare Noel (Fons amb images.jfif)
    ========================================================================== */
 
 /* 1. Variables CSS */
@@ -22,15 +22,19 @@
   padding: 0;
 }
 
-/* 2. Fons general amb neu neta en 3 capes sense taques grans */
+/* 2. Fons general amb la teva imatge (images.jfif) i neu caient */
 body {
   background-color: var(--nit);
   background-image:
     radial-gradient(3px 3px at 20px 30px, #ffffff, transparent),
     radial-gradient(2px 2px at 70px 90px, rgba(0, 240, 255, 0.7), transparent),
     radial-gradient(4px 4px at 140px 50px, rgba(255, 255, 255, 0.9), transparent),
-    radial-gradient(3px 3px at 180px 120px, rgba(0, 240, 255, 0.8), transparent);
-  background-size: 200px 200px;
+    radial-gradient(3px 3px at 180px 120px, rgba(0, 240, 255, 0.8), transparent),
+    linear-gradient(rgba(2, 11, 24, 0.75), rgba(2, 11, 24, 0.75)),
+    url('images.jfif');
+  background-size: 200px 200px, 200px 200px, 200px 200px, 200px 200px, cover, cover;
+  background-position: 0 0, 0 0, 0 0, 0 0, center, center;
+  background-attachment: fixed;
   animation: neu 8s linear infinite;
   color: var(--blanc);
   font-family: 'Segoe UI', system-ui, sans-serif;
@@ -39,7 +43,7 @@ body {
 }
 
 @keyframes neu {
-  to { background-position: 50px 200px, 90px 200px, -40px 200px, 120px 200px; }
+  to { background-position: 50px 200px, 90px 200px, -40px 200px, 120px 200px, center, center; }
 }
 
 /* 3. Accessibilitat i focus per a teclat */
