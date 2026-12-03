@@ -1,5 +1,5 @@
 /* ==========================================================================
-   STYLE.CSS — El Pol Nord de Pare Noel (Rutas locales de imagen integradas)
+   STYLE.CSS — El Pol Nord de Pare Noel (Neu neta i ajustada)
    ========================================================================== */
 
 /* 1. Variables CSS */
@@ -22,17 +22,16 @@
   padding: 0;
 }
 
-/* 2. Fons general amb textura de soroll/terror local i neu caient */
+/* 2. Fons general amb neu neta en 3 capes sense taques grans */
 body {
   background-color: var(--nit);
   background-image:
-    url('bg-terror-noise.png'),
-    radial-gradient(4px 4px at 20px 30px, #fff, transparent),
-    radial-gradient(3px 3px at 70px 90px, rgba(0, 240, 255, 0.6), transparent),
-    radial-gradient(5px 5px at 140px 50px, #fff, transparent),
-    radial-gradient(ellipse at 50% 0%, rgba(214, 40, 40, 0.25), transparent 75%);
-  background-size: auto, 200px 200px, 200px 200px, 200px 200px, 100% 100%;
-  animation: neu 7s linear infinite;
+    radial-gradient(3px 3px at 20px 30px, #ffffff, transparent),
+    radial-gradient(2px 2px at 70px 90px, rgba(0, 240, 255, 0.7), transparent),
+    radial-gradient(4px 4px at 140px 50px, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(3px 3px at 180px 120px, rgba(0, 240, 255, 0.8), transparent);
+  background-size: 200px 200px;
+  animation: neu 8s linear infinite;
   color: var(--blanc);
   font-family: 'Segoe UI', system-ui, sans-serif;
   line-height: 1.6;
@@ -40,7 +39,7 @@ body {
 }
 
 @keyframes neu {
-  to { background-position: 0 0, 50px 200px, 90px 200px, -40px 200px, 0 0; }
+  to { background-position: 50px 200px, 90px 200px, -40px 200px, 120px 200px; }
 }
 
 /* 3. Accessibilitat i focus per a teclat */
@@ -206,7 +205,7 @@ li {
   margin-bottom: 0.4rem; 
 }
 
-/* 7. Components interns i ruta de l'imatge del mapa local */
+/* 7. Components interns */
 #inventari ul { 
   padding-left: 0; 
 }
@@ -224,7 +223,6 @@ li {
   text-align: center; 
 }
 
-/* Ruta adaptada directament a l'arxiu local "mapa-vila-roure.png" */
 .mapa, img[src*="mapa"] { 
   content: url('mapa-vila-roure.png');
   max-width: 100%; 
