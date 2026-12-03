@@ -1,0 +1,392 @@
+/* ==========================================================================
+   STYLE.CSS — El Pol Nord de Pare Noel (Rutas locales de imagen integradas)
+   ========================================================================== */
+
+/* 1. Variables CSS */
+:root {
+  --nit: #020b18;
+  --bloc: rgba(8, 24, 48, 0.75);
+  --vermell: #d62828;
+  --or: #ffb703;
+  --blau-gel: #00f0ff;
+  --vora: rgba(255, 255, 255, 0.25);
+  --blanc: #ffffff;
+  --radi: 16px;
+  --trans: 0.3s ease;
+}
+
+/* Reset base global */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* 2. Fons general amb textura de soroll/terror local i neu caient */
+body {
+  background-color: var(--nit);
+  background-image:
+    url('bg-terror-noise.png'),
+    radial-gradient(4px 4px at 20px 30px, #fff, transparent),
+    radial-gradient(3px 3px at 70px 90px, rgba(0, 240, 255, 0.6), transparent),
+    radial-gradient(5px 5px at 140px 50px, #fff, transparent),
+    radial-gradient(ellipse at 50% 0%, rgba(214, 40, 40, 0.25), transparent 75%);
+  background-size: auto, 200px 200px, 200px 200px, 200px 200px, 100% 100%;
+  animation: neu 7s linear infinite;
+  color: var(--blanc);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  line-height: 1.6;
+  padding: 24px 20px;
+}
+
+@keyframes neu {
+  to { background-position: 0 0, 50px 200px, 90px 200px, -40px 200px, 0 0; }
+}
+
+/* 3. Accessibilitat i focus per a teclat */
+.skip-link {
+  position: absolute;
+  top: -50px;
+  left: 12px;
+  background: var(--or);
+  color: var(--nit);
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-weight: 800;
+  z-index: 100;
+  transition: top var(--trans);
+}
+
+.skip-link:focus { 
+  top: 14px; 
+  outline: 3px solid var(--blanc); 
+}
+
+:focus-visible { 
+  outline: 3px solid var(--or); 
+  outline-offset: 3px; 
+}
+
+/* 4. Capçalera compacta festiva */
+.site-header {
+  border: 1px solid var(--vora);
+  background: linear-gradient(180deg, rgba(214, 40, 40, 0.2) 0%, var(--bloc) 100%);
+  box-shadow: 0 4px 20px rgba(214, 40, 40, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  text-align: center;
+  padding: 1.2rem 1rem 1.4rem;
+  margin-bottom: 1.5rem;
+  border-radius: var(--radi);
+}
+
+.brand h1 { 
+  font-size: clamp(1.8rem, 5vw, 2.5rem); 
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.6); 
+}
+
+.brand .mark {
+  color: var(--or);
+  display: inline-block;
+  animation: respirar 2.5s ease-in-out infinite;
+}
+
+@keyframes respirar {
+  0%, 100% { transform: scale(1); text-shadow: 0 0 8px var(--or); }
+  50% { transform: scale(1.08); text-shadow: 0 0 20px var(--or); }
+}
+
+.tagline { 
+  margin: 0.3rem 0 1rem; 
+  opacity: 0.9; 
+  font-size: 0.95rem; 
+  font-weight: 700; 
+}
+
+/* 5. Menú de navegació adaptable */
+.main-nav ul { 
+  list-style: none; 
+  display: flex; 
+  flex-wrap: wrap; 
+  justify-content: center; 
+  gap: 10px; 
+}
+
+.main-nav a {
+  color: var(--blanc);
+  text-decoration: none;
+  background: rgba(2, 11, 24, 0.6);
+  border: 1px solid var(--vora);
+  padding: 0.45rem 1rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: var(--trans);
+}
+
+.main-nav a:hover {
+  background: var(--vermell);
+  border-color: var(--or);
+  transform: translateY(-2px);
+  box-shadow: 0 0 12px rgba(255, 183, 3, 0.6);
+}
+
+/* 6. Estructura modular */
+.layout { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 1.5rem; 
+  max-width: 950px; 
+  margin: 0 auto; 
+  width: 100%; 
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.content section, 
+.sidebar section, 
+.sidebar {
+  background: var(--bloc);
+  border: 1px solid var(--vora);
+  border-radius: var(--radi);
+  padding: 1.5rem;
+  margin-bottom: 0;
+  transition: var(--trans);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+}
+
+.content section:hover, 
+.sidebar section:hover, 
+.sidebar:hover {
+  transform: translateY(-3px);
+  border-color: var(--or);
+  box-shadow: 0 0 15px rgba(255, 183, 3, 0.3);
+}
+
+/* Encapçalaments */
+h2, h3, p, li, dt, dd, span, strong, em, cite, summary, address { 
+  color: var(--blanc); 
+}
+
+h2, .sidebar h3:first-child {
+  border-bottom: 2px solid var(--vermell);
+  padding-bottom: 0.4rem;
+  margin-bottom: 1rem;
+  font-size: clamp(1.2rem, 4vw, 1.4rem);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+h2::before, .sidebar h3:first-child::before {
+  font-size: 1.1rem;
+}
+
+#historia h2::before, #introduccio h2::before { content: '📜'; }
+#missio h2::before, #regles h2::before { content: '📜'; }
+#personatges h2::before { content: '👤'; }
+#inventari h2::before { content: '🎒'; }
+#mapa h2::before { content: '🗺️'; }
+#cronologia h2::before { content: '⏳'; }
+#taula-risc h2::before, #risc h2::before { content: '🎲'; }
+#fitxa h3:first-child::before, .sidebar h3:first-child::before { content: '📋'; }
+
+h3 { 
+  margin: 1rem 0 0.5rem; 
+  color: var(--or); 
+}
+
+ul, ol { 
+  padding-left: 1.4rem; 
+}
+
+li { 
+  margin-bottom: 0.4rem; 
+}
+
+/* 7. Components interns i ruta de l'imatge del mapa local */
+#inventari ul { 
+  padding-left: 0; 
+}
+
+#inventari ul > li, details {
+  background: rgba(2, 11, 24, 0.6);
+  border: 1px solid var(--vora);
+  border-radius: 8px;
+  padding: 0.65rem 1rem;
+  margin-bottom: 0.5rem;
+  list-style: none;
+}
+
+#mapa { 
+  text-align: center; 
+}
+
+/* Ruta adaptada directament a l'arxiu local "mapa-vila-roure.png" */
+.mapa, img[src*="mapa"] { 
+  content: url('mapa-vila-roure.png');
+  max-width: 100%; 
+  height: auto; 
+  border-radius: 10px; 
+  border: 2px solid var(--vora); 
+  transition: var(--trans); 
+}
+
+.mapa:hover { 
+  transform: scale(1.02); 
+  border-color: var(--or); 
+}
+
+mark {
+  background: var(--vermell);
+  color: var(--blanc);
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+#cronologia time {
+  background: rgba(255, 183, 3, 0.2);
+  color: var(--or);
+  border: 1px solid var(--or);
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+blockquote {
+  border-left: 4px solid var(--or);
+  background: rgba(255, 183, 3, 0.1);
+  padding: 0.8rem 1rem;
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+  margin: 1rem 0;
+}
+
+summary { 
+  font-weight: 700; 
+  color: var(--or); 
+  cursor: pointer; 
+}
+
+address { 
+  font-style: normal; 
+  font-weight: 700; 
+}
+
+.sidebar ul { 
+  list-style: none; 
+  padding-left: 0; 
+}
+
+/* 8. Estils de Taules refinats */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 1rem;
+  background: rgba(2, 11, 24, 0.6);
+  border: 1px solid var(--vora);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 700;
+  color: var(--or);
+  margin-bottom: 0.8rem;
+  font-size: 0.95rem;
+}
+
+th {
+  background: linear-gradient(180deg, rgba(214, 40, 40, 0.8) 0%, rgba(160, 20, 20, 0.8) 100%);
+  color: var(--blanc);
+  font-weight: 700;
+  padding: 0.85rem 1rem;
+  text-align: center;
+  border-bottom: 2px solid var(--or);
+  letter-spacing: 0.5px;
+}
+
+tbody th, td:first-child {
+  background: rgba(214, 40, 40, 0.25);
+  color: var(--blanc);
+  font-weight: 700;
+  text-align: left;
+  border-right: 1px solid var(--vora);
+}
+
+td {
+  padding: 0.8rem 1rem;
+  text-align: center;
+  color: var(--blanc);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.95rem;
+}
+
+tr:last-child td, tr:last-child th {
+  border-bottom: none;
+}
+
+tbody tr {
+  transition: var(--trans);
+}
+
+tbody tr:hover {
+  background: rgba(0, 240, 255, 0.12);
+}
+
+tbody tr:hover td:first-child {
+  background: rgba(214, 40, 40, 0.45);
+  color: var(--or);
+}
+
+code {
+  background: rgba(2, 11, 24, 0.8);
+  color: var(--blau-gel);
+  border: 1px solid var(--blau-gel);
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+}
+
+/* 9. Peu de pàgina */
+.site-footer {
+  text-align: center;
+  padding: 2.5rem 0 1rem;
+  border-top: 2px solid var(--vermell);
+  margin-top: 2rem;
+  opacity: 0.9;
+}
+
+/* 10. Adaptabilitat per a mòbils */
+@media (max-width: 600px) {
+  body {
+    padding: 12px 10px;
+  }
+  
+  .content section, 
+  .sidebar section, 
+  .sidebar {
+    padding: 1rem;
+  }
+  
+  .main-nav ul {
+    gap: 6px;
+  }
+
+  .main-nav a {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.8rem;
+  }
+  
+  th, td {
+    padding: 0.5rem 0.6rem;
+    font-size: 0.85rem;
+  }
+}
